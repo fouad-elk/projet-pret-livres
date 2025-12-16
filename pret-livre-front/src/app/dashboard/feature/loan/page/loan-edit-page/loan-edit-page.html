@@ -1,0 +1,80 @@
+<div class="page-container">
+  <div class="page-header">
+    <h1>✏️ Modifier le Prêt</h1>
+  </div>
+
+  <div *ngIf="loading()" class="loading">
+    Chargement...
+  </div>
+
+  <div *ngIf="!loading()" class="form-container">
+    
+    <!-- 🔥 AJOUTÉ : Message d'erreur -->
+    <div *ngIf="errorMessage()" style="margin-bottom: 1rem; padding: 1rem; background-color: #ffebee; border-left: 4px solid #f44336; color: #c62828;">
+      ⚠️ {{ errorMessage() }}
+    </div>
+
+    <form [formGroup]="loanForm" (ngSubmit)="onSubmit()">
+      
+      <!-- Sélection Livre -->
+      <div class="form-group">
+        <label for="livreId">Livre *</label>
+        <select id="livreId" formControlName="livreId" class="form-control">
+          <option value="">Sélectionnez un livre</option>
+          <option *ngFor="let book of books$()" [value]="book.id">
+            {{ book.titre }} - {{ book.auteur }}
+          </option>
+        </select>
+      </div>
+
+      <!-- Sélection Ami -->
+      <div class="form-group">
+        <label for="amiId">Emprunteur *</label>
+        <select id="amiId" formControlName="amiId" class="form-control">
+          <option value="">Sélectionnez un ami</option>
+          <option *ngFor="let member of members$()" [value]="member.id">
+            {{ member.nom }} ({{ member.email }})
+          </option>
+        </select>
+      </div>
+
+      <!-- Date Prêt -->
+      <div class="form-group">
+        <label for="datePret">Date du prêt *</label>
+        <input type="date" id="datePret" formControlName="datePret" class="form-control">
+      </div>
+
+      <!-- Date Retour Prévu -->
+      <div class="form-group">
+        <label for="dateRetourPrevu">Date retour prévue *</label>
+        <input type="date" id="dateRetourPrevu" formControlName="dateRetourPrevu" class="form-control">
+      </div>
+
+      <!-- Date Retour Effectif (optionnel) -->
+      <div class="form-group">
+        <label for="dateRetourEffectif">Date retour effectif (optionnel)</label>
+        <input type="date" id="dateRetourEffectif" formControlName="dateRetourEffectif" class="form-control">
+      </div>
+
+      <!-- Statut -->
+      <div class="form-group">
+        <label for="statut">Statut *</label>
+        <select id="statut" formControlName="statut" class="form-control">
+          <option *ngFor="let statut of statuts" [value]="statut">
+            {{ getStatutLabel(statut) }}
+          </option>
+        </select>
+      </div>
+
+      <!-- Boutons -->
+      <div class="form-actions">
+        <button type="button" class="btn btn-secondary" (click)="onCancel()">
+          Annuler
+        </button>
+        <button type="submit" class="btn btn-primary">
+          Modifier
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

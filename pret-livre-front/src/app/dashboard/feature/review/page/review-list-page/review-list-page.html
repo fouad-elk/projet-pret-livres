@@ -1,0 +1,62 @@
+<div class="page-container">
+  <div class="page-header">
+    <h1>⭐ Gestion des Avis</h1>
+    <button class="btn btn-primary" (click)="createReview()">
+      ➕ Nouvel Avis
+    </button>
+  </div>
+
+  <div *ngIf="loading()" class="loading">
+    Chargement des avis...
+  </div>
+
+  <div *ngIf="error()" class="error">
+    {{ error() }}
+  </div>
+
+  <div *ngIf="!loading() && !error()" class="table-container">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Livre</th>
+          <th>Note</th>
+          <th>Commentaire</th>
+          <th>Rédacteur</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let review of reviews()">
+          <td>
+            <strong>{{ review.livre.titre }}</strong><br>
+            <small>{{ review.livre.auteur }}</small>
+          </td>
+          <td class="rating">
+            <span class="stars">{{ getStars(review.note) }}</span>
+            <span class="note">{{ review.note }}/5</span>
+          </td>
+          <td class="comment">{{ review.commentaire }}</td>
+          <td>{{ review.nom_redacteur }}</td>
+          <td class="actions">
+            <button class="btn-icon btn-info" (click)="viewDetail(review.id)" title="Voir détails">
+              👁️
+            </button>
+            @if (isOwnReview(review.nom_redacteur) || roleService.isAdmin()) {
+              <button class="btn-icon btn-warning" (click)="editReview(review.id)" title="Modifier">
+                ✏️
+              </button>
+              <button class="btn-icon btn-danger" (click)="deleteReview(review.id)" title="Supprimer">
+                🗑️
+              </button>
+            }
+          </td>
+        </tr>
+        <tr *ngIf="reviews().length === 0">
+          <td colspan="5" class="text-center">
+            Aucun avis enregistré
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

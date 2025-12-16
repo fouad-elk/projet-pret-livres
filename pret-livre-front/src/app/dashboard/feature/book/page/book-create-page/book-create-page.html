@@ -1,0 +1,97 @@
+<div class="book-create-container">
+  <div class="header">
+    <h1>📚 Ajouter un Livre</h1>
+  </div>
+
+  <div class="form-container">
+    <form [formGroup]="bookForm" (ngSubmit)="onSubmit()">
+      
+      <!-- Titre -->
+      <div class="form-group">
+        <label for="titre">Titre <span class="required">*</span></label>
+        <input 
+          type="text" 
+          id="titre" 
+          formControlName="titre"
+          placeholder="Entrez le titre du livre"
+          [class.error]="bookForm.get('titre')?.invalid && bookForm.get('titre')?.touched"
+        />
+        @if (bookForm.get('titre')?.invalid && bookForm.get('titre')?.touched) {
+          <div class="error-message">
+            @if (bookForm.get('titre')?.errors?.['required']) {
+              <span>Le titre est obligatoire</span>
+            }
+            @if (bookForm.get('titre')?.errors?.['minlength']) {
+              <span>Le titre doit contenir au moins 2 caractères</span>
+            }
+          </div>
+        }
+      </div>
+
+      <!-- Auteur -->
+      <div class="form-group">
+        <label for="auteur">Auteur <span class="required">*</span></label>
+        <input 
+          type="text" 
+          id="auteur" 
+          formControlName="auteur"
+          placeholder="Entrez le nom de l'auteur"
+          [class.error]="bookForm.get('auteur')?.invalid && bookForm.get('auteur')?.touched"
+        />
+        @if (bookForm.get('auteur')?.invalid && bookForm.get('auteur')?.touched) {
+          <div class="error-message">
+            @if (bookForm.get('auteur')?.errors?.['required']) {
+              <span>L'auteur est obligatoire</span>
+            }
+            @if (bookForm.get('auteur')?.errors?.['minlength']) {
+              <span>L'auteur doit contenir au moins 2 caractères</span>
+            }
+          </div>
+        }
+      </div>
+
+      <!-- Genre -->
+      <div class="form-group">
+        <label for="genre">Genre <span class="required">*</span></label>
+        <select id="genre" formControlName="genre">
+          @for (genre of genres; track genre) {
+            <option [value]="genre">{{ getGenreLabel(genre) }}</option>
+          }
+        </select>
+      </div>
+
+      <!-- Disponible -->
+      <div class="form-group checkbox-group">
+        <label for="disponible">
+          <input 
+            type="checkbox" 
+            id="disponible" 
+            formControlName="disponible"
+          />
+          <span>Livre disponible</span>
+        </label>
+      </div>
+
+      <!-- Actions -->
+      <div class="form-actions">
+        <button type="button" class="btn-cancel" (click)="onCancel()">
+          ❌ Annuler
+        </button>
+        <button type="submit" class="btn-submit" [disabled]="bookForm.invalid">
+          ✅ Créer le livre
+        </button>
+      </div>
+
+    </form>
+  </div>
+</div>
+
+<!-- Alert Dialog -->
+<app-alert-dialog
+  [isVisible]="showAlert"
+  [type]="alertType"
+  [title]="alertTitle"
+  [message]="alertMessage"
+  [buttonText]="alertButtonText"
+  (closed)="onAlertClosed()"
+></app-alert-dialog>

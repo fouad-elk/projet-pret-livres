@@ -1,0 +1,80 @@
+<div class="auth-container">
+  <div class="auth-card">
+    <!-- Sélecteur de langue -->
+    <div class="language-selector">
+      <button type="button" (click)="changeLanguage(Language.FR)" class="lang-btn">FR</button>
+      <button type="button" (click)="changeLanguage(Language.EN)" class="lang-btn">EN</button>
+    </div>
+
+    <div class="auth-header">
+      <h1>{{ 'security-feature.sign-up-page.title' | translate }}</h1>
+      <p class="subtitle">{{ subTitle | translate }}</p>
+    </div>
+
+    <!-- Message de succès -->
+    <div *ngIf="successMessage" class="alert alert-success">
+      {{ successMessage }}
+    </div>
+
+    <!-- Message d'erreur -->
+    <div *ngIf="errorMessage" class="alert alert-error">
+      {{ errorMessage }}
+    </div>
+
+    <form [formGroup]="signupForm" (ngSubmit)="signUp()" class="auth-form">
+      <!-- Nom -->
+      <app-input
+        [title]="'security-feature.sign-up-page.label.name' | translate"
+        [placeholder]="'security-feature.sign-up-page.placeholder.name' | translate"
+        type="text"
+        [control]="get('name')">
+      </app-input>
+
+      <!-- Email -->
+      <app-input
+        [title]="'security-feature.sign-up-page.label.email' | translate"
+        [placeholder]="'security-feature.sign-up-page.placeholder.email' | translate"
+        type="email"
+        [control]="get('email')">
+      </app-input>
+
+      <!-- Mot de passe -->
+      <app-input
+        [title]="'security-feature.sign-up-page.label.password' | translate"
+        [placeholder]="'security-feature.sign-up-page.placeholder.password' | translate"
+        type="password"
+        [control]="get('password')">
+      </app-input>
+
+      <!-- Confirmation mot de passe -->
+      <app-input
+        [title]="'security-feature.sign-up-page.label.confirm-password' | translate"
+        [placeholder]="'security-feature.sign-up-page.placeholder.confirm-password' | translate"
+        type="password"
+        [control]="get('confirmPassword')">
+      </app-input>
+
+      <!-- Message si mots de passe différents -->
+      <div *ngIf="signupForm.get('confirmPassword')?.touched && !passwordsMatch()" class="error-message">
+        Les mots de passe ne correspondent pas
+      </div>
+
+      <!-- Bouton de soumission -->
+      <button 
+        type="submit" 
+        class="btn btn-primary"
+        [disabled]="signupForm.invalid || isLoading || !passwordsMatch()">
+        <span *ngIf="!isLoading">{{ 'security-feature.sign-up-page.button.submit' | translate }}</span>
+        <span *ngIf="isLoading">Création en cours...</span>
+      </button>
+
+      <!-- Lien vers connexion -->
+      <div class="auth-footer">
+        <p>{{ 'security-feature.sign-up-page.footer.have-account' | translate }}</p>
+        <button type="button" class="btn btn-link" (click)="goToSignIn()">
+          {{ 'security-feature.sign-up-page.link.signin' | translate }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

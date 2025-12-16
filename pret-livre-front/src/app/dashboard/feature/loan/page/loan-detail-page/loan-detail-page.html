@@ -1,0 +1,88 @@
+<div class="page-container">
+  <div class="page-header">
+    <h1>👁️ Détails du Prêt</h1>
+    <button class="btn btn-secondary" (click)="goBack()">
+      ← Retour
+    </button>
+  </div>
+
+  <div *ngIf="loading()" class="loading">
+    Chargement...
+  </div>
+
+  <div *ngIf="!loading() && loan()" class="detail-container">
+    <!-- Statut Badge -->
+    <div class="status-section">
+      <span class="badge-large" [ngClass]="loan() ? getStatutClass(loan()!.statut) : ''">
+        {{ loan() ? getStatutLabel(loan()!.statut) : '' }}
+      </span>
+    </div>
+
+    <!-- Informations Livre -->
+    <div class="info-section">
+      <h2>📚 Livre emprunté</h2>
+      <div class="info-card">
+        <div class="info-row">
+          <span class="label">Titre :</span>
+          <span class="value">{{ loan()?.livre?.titre }}</span>
+        </div>
+        <div class="info-row">
+          <span class="label">Auteur :</span>
+          <span class="value">{{ loan()?.livre?.auteur }}</span>
+        </div>
+        <div class="info-row">
+          <span class="label">Genre :</span>
+          <span class="value">{{ loan()?.livre?.genre }}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Informations Emprunteur -->
+    <div class="info-section">
+      <h2>👤 Emprunteur</h2>
+      <div class="info-card">
+        <div class="info-row">
+          <span class="label">Nom :</span>
+          <span class="value">{{ loan()?.ami?.nom }}</span>
+        </div>
+        <div class="info-row">
+          <span class="label">Email :</span>
+          <span class="value">{{ loan()?.ami?.email }}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dates -->
+    <div class="info-section">
+      <h2>📅 Dates</h2>
+      <div class="info-card">
+        <div class="info-row">
+          <span class="label">Date du prêt :</span>
+          <span class="value">{{ loan()?.datePret ? formatDate(loan()?.datePret || '') : '-' }}</span>
+        </div>
+        <div class="info-row">
+          <span class="label">Retour prévu :</span>
+          <span class="value">{{ loan()?.dateRetourPrevu ? formatDate(loan()?.dateRetourPrevu || '') : '-' }}</span>
+        </div>
+        <div class="info-row">
+          <span class="label">Retour effectif :</span>
+          <span class="value">
+            {{ loan()?.dateRetourEffectif ? formatDate(loan()?.dateRetourEffectif || '') : 'Non rendu' }}
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Actions -->
+    @if (roleService.isAdmin()) {
+      <div class="actions-section">
+        <button class="btn btn-warning" (click)="editLoan()">
+          ✏️ Modifier
+        </button>
+        <button class="btn btn-danger" (click)="deleteLoan()">
+          🗑️ Supprimer
+        </button>
+      </div>
+    }
+  </div>
+</div>

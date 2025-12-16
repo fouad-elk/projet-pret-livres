@@ -1,0 +1,77 @@
+<div class="detail-review-container">
+  <div class="page-header">
+    <h1 class="page-title">👁️ Détails de l'avis</h1>
+    <button class="btn-back" (click)="onBack()">← Retour</button>
+  </div>
+
+  <!-- Loading -->
+  <div *ngIf="loading()" class="loading">
+    <div class="spinner"></div>
+    <p>Chargement des détails...</p>
+  </div>
+
+  <!-- Error -->
+  <div *ngIf="error()" class="error-message">
+    ⚠️ {{ error() }}
+  </div>
+
+  <!-- Details -->
+  <div *ngIf="!loading() && !error() && review()" class="detail-card">
+    
+    <!-- Rating Section -->
+    <div class="rating-section">
+      <div class="stars-large">{{ getStars(review()!.note) }}</div>
+      <div class="rating-value">{{ review()!.note }}/5</div>
+    </div>
+
+    <!-- Book Info -->
+    <div class="info-section">
+      <h3 class="section-title">📚 Livre concerné</h3>
+      <div class="info-row">
+        <span class="info-label">Titre</span>
+        <span class="info-value">{{ review()!.livre.titre }}</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">Auteur</span>
+        <span class="info-value">{{ review()!.livre.auteur }}</span>
+      </div>
+    </div>
+
+    <!-- Review Content -->
+    <div class="info-section">
+      <h3 class="section-title">💬 Commentaire</h3>
+      <div class="comment-content">
+        {{ review()!.commentaire }}
+      </div>
+    </div>
+
+    <!-- Reviewer Info -->
+    <div class="info-section">
+      <h3 class="section-title">✍️ Rédacteur</h3>
+      <div class="info-row">
+        <span class="info-label">Nom</span>
+        <span class="info-value">{{ review()!.nom_redacteur }}</span>
+      </div>
+    </div>
+
+    <!-- ID -->
+    <div class="info-section">
+      <div class="info-row">
+        <span class="info-label">🆔 Identifiant</span>
+        <span class="info-value info-id">{{ review()!.id }}</span>
+      </div>
+    </div>
+
+    <!-- Actions -->
+    <div class="actions-section">
+      @if (isOwnReview() || roleService.isAdmin()) {
+        <button class="btn-edit" (click)="onEdit()">
+          ✏️ Modifier
+        </button>
+        <button class="btn-delete" (click)="onDelete()">
+          🗑️ Supprimer
+        </button>
+      }
+    </div>
+  </div>
+</div>

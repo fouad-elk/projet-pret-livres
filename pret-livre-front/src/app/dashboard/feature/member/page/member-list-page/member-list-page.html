@@ -1,0 +1,64 @@
+<div class="member-list-container">
+  <div class="page-header">
+    <h1 class="page-title">👥 Gestion des Amis</h1>
+    @if (roleService.isAdmin()) {
+      <button class="btn-primary" routerLink="create">➕ Nouvel ami</button>
+    }
+  </div>
+
+  <!-- Loading -->
+  <div *ngIf="loading()" class="loading">
+    <div class="spinner"></div>
+    <p>Chargement des amis...</p>
+  </div>
+
+  <!-- Error -->
+  <div *ngIf="error()" class="error-message">
+    ⚠️ {{ error() }}
+  </div>
+
+  <!-- Tableau des membres -->
+  <div *ngIf="!loading() && !error()" class="table-wrapper">
+    <div *ngIf="membres().length === 0" class="empty-state">
+      <span class="empty-icon">📭</span>
+      <h3>Aucun ami</h3>
+      <p>Commencez par ajouter votre premier ami !</p>
+      @if (roleService.isAdmin()) {
+        <button class="btn-primary" routerLink="create">➕ Ajouter le premier ami</button>
+      }
+    </div>
+
+    <table *ngIf="membres().length > 0" class="members-table">
+      <thead>
+        <tr>
+          <th>👤</th>
+          <th>Nom</th>
+          <th>Email</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let membre of membres()">
+          <td class="avatar-cell">
+            <div class="member-avatar">{{ membre.nom.charAt(0) }}</div>
+          </td>
+          <td class="name-cell">{{ membre.nom }}</td>
+          <td class="email-cell">{{ membre.email }}</td>
+          <td class="actions-cell">
+            <button class="btn-view" [routerLink]="['detail', membre.id]" title="Voir détails">
+              👁️
+            </button>
+            @if (roleService.isAdmin()) {
+              <button class="btn-edit" [routerLink]="['edit', membre.id]" title="Modifier">
+                ✏️
+              </button>
+              <button class="btn-delete" (click)="deleteMembre(membre.id)" title="Supprimer">
+                🗑️
+              </button>
+            }
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

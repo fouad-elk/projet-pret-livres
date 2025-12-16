@@ -1,0 +1,90 @@
+<div class="book-detail-container">
+  <div class="header">
+    <h1>📖 Détails du livre</h1>
+    <button class="btn-back" (click)="goBack()">
+      ← Retour
+    </button>
+  </div>
+
+  @if (loading()) {
+    <div class="loading">
+      <p>Chargement...</p>
+    </div>
+  } @else if (book()) {
+    <div class="detail-card">
+      <!-- Avatar -->
+      <div class="book-avatar">
+        <div class="avatar-circle">
+          {{ getInitial(book()!.titre) }}
+        </div>
+      </div>
+
+      <!-- Informations -->
+      <div class="book-info">
+        <div class="info-row">
+          <span class="icon">📚</span>
+          <div class="info-content">
+            <label>Titre</label>
+            <span class="value">{{ book()!.titre }}</span>
+          </div>
+        </div>
+
+        <div class="info-row">
+          <span class="icon">✍️</span>
+          <div class="info-content">
+            <label>Auteur</label>
+            <span class="value">{{ book()!.auteur }}</span>
+          </div>
+        </div>
+
+        <div class="info-row">
+          <span class="icon">🏷️</span>
+          <div class="info-content">
+            <label>Genre</label>
+            <span class="value genre-badge">{{ getGenreLabel(book()!.genre) }}</span>
+          </div>
+        </div>
+
+        <div class="info-row">
+          <span class="icon">{{ book()!.disponible ? '✅' : '📤' }}</span>
+          <div class="info-content">
+            <label>Statut</label>
+            <span class="value" [class.available]="book()!.disponible" [class.unavailable]="!book()!.disponible">
+              {{ book()!.disponible ? 'Disponible' : 'Emprunté' }}
+            </span>
+          </div>
+        </div>
+
+        @if (book()!.owner) {
+          <div class="info-row">
+            <span class="icon">👤</span>
+            <div class="info-content">
+              <label>Propriétaire</label>
+              <span class="value">{{ book()!.owner!.nom }} ({{ book()!.owner!.email }})</span>
+            </div>
+          </div>
+        }
+
+        <div class="info-row">
+          <span class="icon">🆔</span>
+          <div class="info-content">
+            <label>Identifiant</label>
+            <span class="value id">{{ book()!.id }}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Actions -->
+      @if (roleService.isAdmin()) {
+        <div class="actions">
+          <button class="btn-edit" (click)="onEdit()">
+            ✏️ Modifier
+          </button>
+          <button class="btn-delete" (click)="onDelete()">
+            🗑️ Supprimer
+          </button>
+        </div>
+      }
+    </div>
+  }
+</div>

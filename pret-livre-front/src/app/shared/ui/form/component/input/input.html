@@ -1,0 +1,31 @@
+<div class="input-container">
+  <label>{{title}}</label>
+  <div class="input-wrapper">
+    <input 
+      class="form-input"
+      [type]="showPassword && type === 'password' ? 'text' : type" 
+      [placeholder]="placeholder"
+      [formControl]="control"
+      [id]="randomId"
+      [name]="randomId"
+      autocomplete="new-password"
+      [attr.autocomplete]="'new-password'"
+      readonly
+      (focus)="$any($event.target).removeAttribute('readonly')">
+    
+    <!-- Bouton pour afficher/masquer le mot de passe -->
+    <button 
+      *ngIf="type === 'password'" 
+      type="button" 
+      class="toggle-password"
+      (click)="togglePasswordVisibility()">
+      <span *ngIf="!showPassword">👁️</span>
+      <span *ngIf="showPassword">🙈</span>
+    </button>
+  </div>
+  
+  <div class="error-messages" *ngIf="control?.touched && control?.invalid">
+    <small *ngIf="control?.errors?.['required']">Ce champ est obligatoire</small>
+    <small *ngIf="control?.errors?.['email']">Format d'email invalide</small>
+  </div>
+</div>

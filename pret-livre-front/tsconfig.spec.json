@@ -1,0 +1,20 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "outDir": "./out-tsc/spec",
+    "types": [
+      "jasmine"
+    ],
+    "baseUrl": "./src",
+    "paths": {
+      "@root": ["./app/root/index.ts"],
+      "@security": ["./app/security/index.ts"],
+      "@shared": ["./app/shared/index.ts"]
+     
+    }
+  },
+  "include": [
+    "src/**/*.spec.ts",
+    "src/**/*.d.ts"
+  ]
+}

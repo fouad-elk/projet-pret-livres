@@ -1,0 +1,53 @@
+<div class="dashboard-layout" [class.sidebar-closed]="!isSidebarOpen">
+  <!-- Header -->
+  <header class="dashboard-header">
+    <div class="header-left">
+      <button class="menu-toggle" (click)="toggleSidebar()">
+        <span class="icon">☰</span>
+      </button>
+      <h1 class="app-title">📚 Bibliothèque</h1>
+    </div>
+    
+    <div class="header-right">
+      <div class="user-info">
+        <span class="user-icon">👤</span>
+        <span class="user-email">{{userEmail}}</span>
+      </div>
+      <button class="logout-btn" (click)="logout()">
+        <span class="icon">🚪</span>
+        Déconnexion
+      </button>
+    </div>
+  </header>
+  
+  <!-- Sidebar -->
+  <aside class="dashboard-sidebar">
+    <nav class="sidebar-nav">
+      <a [routerLink]="routes.DASHBOARD" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" class="nav-item">
+        <span class="nav-icon">🏠</span>
+        <span class="nav-label">Accueil</span>
+      </a>
+      <a [routerLink]="routes.MEMBER_LIST" routerLinkActive="active" class="nav-item">
+        <span class="nav-icon">👥</span>
+        <span class="nav-label">Amis</span>
+      </a>
+      <a [routerLink]="routes.BOOK_LIST" routerLinkActive="active" class="nav-item">
+        <span class="nav-icon">📖</span>
+        <span class="nav-label">Livres</span>
+      </a>
+      <a [routerLink]="routes.LOAN_LIST" routerLinkActive="active" class="nav-item">
+        <span class="nav-icon">📋</span>
+        <span class="nav-label">Prêts</span>
+      </a>
+      <a [routerLink]="routes.REVIEW_LIST" routerLinkActive="active" class="nav-item">
+        <span class="nav-icon">⭐</span>
+        <span class="nav-label">Avis</span>
+      </a>
+    </nav>
+  </aside>
+  
+  <!-- Main Content -->
+  <main class="dashboard-main">
+    <router-outlet></router-outlet>
+  </main>
+</div>

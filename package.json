@@ -1,0 +1,31 @@
+{
+  "name": "applicationweb",
+  "version": "1.0.0",
+  "description": "ProjetIntroduction",
+  "main": "build/main.ts",
+  "scripts": {
+    "build": "npx tsc",
+    "start": "node build/main.js",
+    "dev": "concurrently \"npx tsc --watch\" \"nodemon -q build/main.js\"",
+    "api": "cd pret-livres-api && npm run start:dev",
+    "api:build": "cd pret-livres-api && npm run build",
+    "api:clean": "cd pret-livres-api && npm run clean",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "author": "El kadouri Fouad",
+  "license": "ISC",
+  "devDependencies": {
+    "@types/node": "^24.3.0",
+    "concurrently": "^9.2.1",
+    "nodemon": "^3.1.10",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.2"
+  },
+  "dependencies": {
+    "@nestjs/jwt": "^11.0.0",
+    "@nestjs/swagger": "^11.2.0",
+    "bcrypt": "^6.0.0",
+    "passport-jwt": "^4.0.1",
+    "swagger-ui-express": "^5.0.1"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "outDir": "./out-tsc/app",
+    "types": [],
+    "baseUrl": "./src",
+    "paths": {
+      "@env": ["environments"],
+      "@api": ["app/shared/api"],
+      "@root": ["./app/root/index.ts"],
+      "@security": ["./app/security/index.ts"],
+      "@shared": ["./app/shared/index.ts"],
+      "@dashboard": ["./app/dashboard/index.ts"]
+    }
+  },
+  "include": [
+    "src/**/*.ts"
+, "src/app/dashboard/feature/loan/page/loan-list-page"  ],
+  "exclude": [
+    "src/**/*.spec.ts"
+  ]
+}

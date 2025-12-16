@@ -1,0 +1,77 @@
+<div class="book-list-container">
+<div class="header">
+  <h1>📚 Gestion des Livres</h1>
+  @if (roleService.isAdmin()) {
+    <button class="btn-primary" (click)="createBook()">
+      ➕ Ajouter un livre
+    </button>
+  }
+</div>
+
+  <div class="content">
+    @if (loading()) {
+      <div class="loading">
+        <p>Chargement des livres...</p>
+      </div>
+    } @else if (error()) {
+      <div class="error">
+        <p>{{ error() }}</p>
+        <button (click)="loadBooks()">Réessayer</button>
+      </div>
+    } @else if (books().length === 0) {
+      <div class="empty">
+        <p>📚 Aucun livre disponible</p>
+        @if (roleService.isAdmin()) {
+          <button class="btn-primary" (click)="createBook()">
+            Ajouter le premier livre
+          </button>
+        }
+      </div>
+    } @else {
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Titre</th>
+              <th>Auteur</th>
+              <th>Genre</th>
+              <th>Statut</th>
+              <th>Propriétaire</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (book of books(); track book.id) {
+              <tr>
+                <td class="title">{{ book.titre }}</td>
+                <td>{{ book.auteur }}</td>
+                <td>
+                  <span class="genre-badge">{{ getGenreLabel(book.genre) }}</span>
+                </td>
+                <td>
+                  <span class="status-badge" [class.available]="book.disponible" [class.unavailable]="!book.disponible">
+                    {{ book.disponible ? '✅ Disponible' : '📤 Emprunté' }}
+                  </span>
+                </td>
+                <td>
+                  @if (book.owner) {
+                    <span class="owner">{{ book.owner.nom }}</span>
+                  } @else {
+                    <span class="no-owner">—</span>
+                  }
+                </td>
+                <td class="actions">
+                  <button class="btn-view" (click)="viewBook(book.id)" title="Voir">👁️</button>
+                  @if (roleService.isAdmin()) {
+                    <button class="btn-edit" (click)="editBook(book.id)" title="Modifier">✏️</button>
+                    <button class="btn-delete" (click)="deleteBook(book.id)" title="Supprimer">🗑️</button>
+                  }
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </div>
+</div>

@@ -1,0 +1,50 @@
+<div class="auth-container">
+  <div class="auth-card">
+    <!-- Sélecteur de langue -->
+    <div class="language-selector">
+      <button type="button" (click)="changeLanguage(Language.FR)" class="lang-btn">FR</button>
+      <button type="button" (click)="changeLanguage(Language.EN)" class="lang-btn">EN</button>
+    </div>
+    
+    <div class="auth-header">
+      <h1>{{ 'security-feature.sign-in-page.title' | translate }}</h1>
+      <p class="subtitle">{{ subTitle | translate }}</p>
+    </div>
+
+    <div *ngIf="errorMessage" class="alert alert-error">
+      {{ errorMessage }}
+    </div>
+
+    <form [formGroup]="loginForm" (ngSubmit)="signIn()" class="auth-form">
+      <app-input
+        [title]="'security-feature.sign-in-page.label.email' | translate"
+        [placeholder]="'security-feature.sign-in-page.placeholder.email' | translate"
+        type="email"
+        [control]="get('email')">
+      </app-input>
+
+      <app-input
+        [title]="'security-feature.sign-in-page.label.password' | translate"
+        [placeholder]="'security-feature.sign-in-page.placeholder.password' | translate"
+        type="password"
+        [control]="get('password')">
+      </app-input>
+
+      <button 
+        type="submit" 
+        class="btn btn-primary"
+        [disabled]="loginForm.invalid || isLoading">
+        <span *ngIf="!isLoading">{{ 'security-feature.sign-in-page.button.submit' | translate }}</span>
+        <span *ngIf="isLoading">Connexion en cours...</span>
+      </button>
+
+      <div class="auth-footer">
+        <p>{{ 'security-feature.sign-in-page.footer.no-account' | translate }}</p>
+        <button type="button" class="btn btn-link" (click)="goToSignUp()">
+          {{ 'security-feature.sign-in-page.link.signup' | translate }}
+        </button>
+      </div>
+
+    </form>
+  </div>
+</div>

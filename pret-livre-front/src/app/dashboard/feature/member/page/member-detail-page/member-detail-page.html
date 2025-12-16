@@ -1,0 +1,83 @@
+<div class="detail-member-container">
+  <div class="page-header">
+    <h1 class="page-title">👁️ Détails de l'ami</h1>
+    <button class="btn-back" (click)="onBack()">← Retour</button>
+  </div>
+
+  <!-- Loading -->
+  <div *ngIf="loading" class="loading">
+    <div class="spinner"></div>
+    <p>Chargement des détails...</p>
+  </div>
+
+  <!-- Error -->
+  <div *ngIf="error" class="error-message">
+    ⚠️ {{ error }}
+  </div>
+
+  <!-- Details -->
+  <div *ngIf="!loading && !error && membre" class="detail-card">
+    <!-- Avatar section -->
+    <div class="avatar-section">
+      <div class="avatar-large">{{ membre.nom.charAt(0) }}</div>
+    </div>
+
+    <!-- Info section -->
+    <div class="info-section">
+      <div class="info-row">
+        <span class="info-label">👤 Nom complet</span>
+        <span class="info-value">{{ membre.nom }}</span>
+      </div>
+
+      <div class="info-row">
+        <span class="info-label">✉️ Email</span>
+        <span class="info-value">{{ membre.email }}</span>
+      </div>
+
+      <div class="info-row">
+        <span class="info-label">🆔 Identifiant</span>
+        <span class="info-value info-id">{{ membre.id }}</span>
+      </div>
+    </div>
+
+    <!-- Stats section -->
+    <div class="stats-section">
+      <h3 class="section-title">📊 Statistiques</h3>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon">📚</div>
+          <div class="stat-content">
+            <p class="stat-value">0</p>
+            <p class="stat-label">Prêts en cours</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">✅</div>
+          <div class="stat-content">
+            <p class="stat-value">0</p>
+            <p class="stat-label">Prêts terminés</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">⏰</div>
+          <div class="stat-content">
+            <p class="stat-value">0</p>
+            <p class="stat-label">En retard</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Actions section -->
+    @if (roleService.isAdmin()) {
+      <div class="actions-section">
+        <button class="btn-edit" (click)="onEdit()">
+          ✏️ Modifier
+        </button>
+        <button class="btn-delete" (click)="onDelete()">
+          🗑️ Supprimer
+        </button>
+      </div>
+    }
+  </div>
+</div>

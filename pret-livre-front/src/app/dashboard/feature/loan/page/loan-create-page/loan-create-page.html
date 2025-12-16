@@ -1,0 +1,67 @@
+<div class="page-container">
+  <div class="page-header">
+    <h1>➕ Nouveau Prêt</h1>
+  </div>
+
+  <div class="form-container">
+    <form [formGroup]="loanForm" (ngSubmit)="onSubmit()">
+      
+      <!-- Sélection Livre -->
+      <div class="form-group">
+        <label for="livreId">Livre *</label>
+        <select id="livreId" formControlName="livreId" class="form-control">
+          <option value="">Sélectionnez un livre</option>
+          <option *ngFor="let book of books$()" [value]="book.id">
+            {{ book.titre }} - {{ book.auteur }}
+          </option>
+        </select>
+        <div class="error" *ngIf="loanForm.get('livreId')?.touched && loanForm.get('livreId')?.invalid">
+          Le livre est requis
+        </div>
+      </div>
+
+      <!-- Sélection Ami -->
+      <div class="form-group">
+        <label for="amiId">Emprunteur *</label>
+        <select id="amiId" formControlName="amiId" class="form-control">
+          <option value="">Sélectionnez un ami</option>
+          <option *ngFor="let member of members$()" [value]="member.id">
+            {{ member.nom }} ({{ member.email }})
+          </option>
+        </select>
+        <div class="error" *ngIf="loanForm.get('amiId')?.touched && loanForm.get('amiId')?.invalid">
+          L'emprunteur est requis
+        </div>
+      </div>
+
+      <!-- Date Retour Prévu -->
+      <div class="form-group">
+        <label for="dateRetourPrevu">Date retour prévue *</label>
+        <input type="date" id="dateRetourPrevu" formControlName="dateRetourPrevu" class="form-control">
+        <div class="error" *ngIf="loanForm.get('dateRetourPrevu')?.touched && loanForm.get('dateRetourPrevu')?.invalid">
+          La date de retour prévue est requise
+        </div>
+      </div>
+
+      <!-- Statut -->
+      <div class="form-group">
+        <label for="statut">Statut *</label>
+        <select id="statut" formControlName="statut" class="form-control">
+          <option *ngFor="let statut of statuts" [value]="statut">
+            {{ getStatutLabel(statut) }}
+          </option>
+        </select>
+      </div>
+
+      <!-- Boutons -->
+      <div class="form-actions">
+        <button type="button" class="btn btn-secondary" (click)="onCancel()">
+          Annuler
+        </button>
+        <button type="submit" class="btn btn-primary" [disabled]="!loanForm.valid">
+          Créer
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

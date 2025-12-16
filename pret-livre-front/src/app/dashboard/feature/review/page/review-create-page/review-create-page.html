@@ -1,0 +1,78 @@
+<div class="page-container">
+  <div class="page-header">
+    <h1>➕ Nouvel Avis</h1>
+  </div>
+
+  <div class="form-container">
+    <form [formGroup]="reviewForm" (ngSubmit)="onSubmit()">
+
+      <!-- Sélection Livre -->
+      <div class="form-group">
+        <label for="livreId">Livre *</label>
+        <select id="livreId" formControlName="livreId" class="form-control">
+          <option value="">Sélectionnez un livre</option>
+          <option *ngFor="let book of books$()" [value]="book.id">
+            {{ book.titre }} - {{ book.auteur }}
+          </option>
+        </select>
+        <div class="error" *ngIf="reviewForm.get('livreId')?.touched && reviewForm.get('livreId')?.invalid">
+          Le livre est requis
+        </div>
+      </div>
+
+      <!-- Note -->
+      <div class="form-group">
+        <label for="note">Note *</label>
+        <div class="rating-selector">
+          <button type="button"
+                  *ngFor="let rating of ratings"
+                  class="rating-btn"
+                  [class.selected]="reviewForm.get('note')?.value === rating"
+                  (click)="reviewForm.patchValue({note: rating})">
+            {{ getStars(rating) }}
+            <span class="rating-number">{{ rating }}/5</span>
+          </button>
+        </div>
+        <div class="error" *ngIf="reviewForm.get('note')?.touched && reviewForm.get('note')?.invalid">
+          La note est requise (1 à 5)
+        </div>
+      </div>
+
+      <!-- Commentaire -->
+      <div class="form-group">
+        <label for="commentaire">Commentaire *</label>
+        <textarea id="commentaire"
+                  formControlName="commentaire"
+                  class="form-control"
+                  rows="5"
+                  placeholder="Partagez votre avis sur ce livre..."></textarea>
+        <div class="error" *ngIf="reviewForm.get('commentaire')?.touched && reviewForm.get('commentaire')?.invalid">
+          <span *ngIf="reviewForm.get('commentaire')?.errors?.['required']">Le commentaire est requis</span>
+          <span *ngIf="reviewForm.get('commentaire')?.errors?.['minlength']">Le commentaire doit contenir au moins 10 caractères</span>
+        </div>
+      </div>
+
+      <!-- Nom du rédacteur (automatique) -->
+      <div class="form-group">
+        <label for="nom_redacteur">Votre nom *</label>
+        <input type="text"
+               id="nom_redacteur"
+               formControlName="nom_redacteur"
+               class="form-control"
+               placeholder="Renseigné automatiquement"
+               readonly>
+        <small class="form-text text-muted">✓ Votre nom est automatiquement renseigné</small>
+      </div>
+
+      <!-- Boutons -->
+      <div class="form-actions">
+        <button type="button" class="btn btn-secondary" (click)="onCancel()">
+          Annuler
+        </button>
+        <button type="submit" class="btn btn-primary" [disabled]="!reviewForm.valid">
+          Créer
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
